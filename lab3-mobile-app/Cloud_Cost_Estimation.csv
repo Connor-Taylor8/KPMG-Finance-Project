@@ -1,5 +1,0 @@
-Period,Hours,Historical rate USD per hour,Estimated VM cost USD
-Hour,1,0.04,0.04
-Day,24,0.04,0.96
-30-day month,720,0.04,28.80
-365-day year,8760,0.04,350.40
