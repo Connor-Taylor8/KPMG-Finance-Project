@@ -1,16 +1,22 @@
-# Lab 3 – WOC Mobile App
+# Lab 3 – WOC Finance Mobile App & Cloud Evaluation
 
-[Thunkable project share link](https://x.thunkable.com/copy/e1299358fd703f9f2da268fd01628a52)
+Group 8 | Track E: Finance. Mobile app developed by Connor Taylor; review and testing by Kyungjoon Min.
 
-Manually built mobile ROI calculator. The screenshots demonstrate $20,000 cost, $35,000 estimated annual revenue and 75% ROI, plus return to Home.
+[Connor’s Thunkable project (Designer)](https://x.thunkable.com/projects/6aac5570db1746b6af3334bf/6830e6d4-3518-4839-825a-62aa1565ddf7/designer) — read-only in the reviewer session; instructor access has not been verified.
 
-- [Home](WOC_Home_Screen.png)
-- [Result](WOC_Result_Screen.png)
-- [Return Home](WOC_Return_Home.png)
-- [Calculation blocks](WOC_Home_Blocks.png)
-- [Result blocks](WOC_Result_Blocks.png)
-- [Consulting memo](WOC_Lab3_Final.docx)
+## Application
+The Title Screen accepts asset name, cost and revenue. Calculate applies `(Revenue - Cost) / Cost * 100` and navigates to the ROI Screen. The reported test used High-End Skis, $20,000 cost and $35,000 revenue; the result screenshot shows High-End Skis and 75%. The populated input screen was not supplied. Invalid input and return navigation were not tested.
+
+## Evidence
+- [Connor_App_Design.png](screenshots/Connor_App_Design.png)
+- [Connor_Calculation_Blocks.png](screenshots/Connor_Calculation_Blocks.png)
+- [Connor_Result_Screen_Blocks.png](screenshots/Connor_Result_Screen_Blocks.png)
+- [Connor_App_Preview.png](screenshots/Connor_App_Preview.png)
+- [Connor_App_Test_Result.png](screenshots/Connor_App_Test_Result.png)
+
+## Documents
+- [Final report](WOC_Lab3_Final.docx)
 - [Cloud evaluation](WOC_Cloud_Evaluation.docx)
-- [Cost estimates](Cloud_Cost_Estimation.csv)
+- [Historical VM cost estimates](Cloud_Cost_Estimation.csv)
 
-The cloud architecture is proposed only. The link was supplied by the student and external access has not been independently verified. Invalid-input handling has not been verified. AI assisted with guidance and documentation, not automatic app generation.
+Cloud integration is proposed only, not deployed. This is an educational calculator, not a production financial system. Connor’s app is the sole mobile app in this folder.
