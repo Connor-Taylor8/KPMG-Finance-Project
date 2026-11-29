@@ -1,0 +1,54 @@
+-- Record count
+SELECT COUNT(*) AS records FROM investments;
+records
+400
+
+-- Location ROI
+SELECT l.name, COUNT(*) AS records, ROUND(AVG(i.roi_percent),2) AS avg_roi FROM investments i JOIN locations l USING(location_id) GROUP BY l.name ORDER BY avg_roi DESC;
+name | records | avg_roi
+Park City | 138 | 4.02
+Downtown SLC | 137 | -6.65
+Sandy | 125 | -15.36
+
+-- Asset ROI
+SELECT a.asset_type, COUNT(*) AS records, ROUND(AVG(i.roi_percent),2) AS avg_roi FROM investments i JOIN assets a USING(asset_id) GROUP BY a.asset_type ORDER BY avg_roi DESC;
+asset_type | records | avg_roi
+High-End Skis | 83 | 18.7
+E-Bikes | 105 | -0.58
+Store Remodel | 100 | -15.49
+Guided Tour Vans | 112 | -19.81
+
+-- Location and asset ROI
+SELECT l.name, a.asset_type, COUNT(*) AS records, ROUND(AVG(i.roi_percent),2) AS avg_roi FROM investments i JOIN locations l USING(location_id) JOIN assets a USING(asset_id) GROUP BY l.name,a.asset_type ORDER BY avg_roi DESC;
+name | asset_type | records | avg_roi
+Park City | High-End Skis | 34 | 75.24
+Downtown SLC | E-Bikes | 35 | 35.94
+Sandy | High-End Skis | 23 | -6.28
+Downtown SLC | Store Remodel | 35 | -8.25
+Sandy | Store Remodel | 34 | -12.02
+Park City | Guided Tour Vans | 36 | -13.21
+Park City | E-Bikes | 37 | -18.3
+Sandy | E-Bikes | 33 | -19.45
+Sandy | Guided Tour Vans | 35 | -20.7
+Downtown SLC | Guided Tour Vans | 41 | -24.85
+Park City | Store Remodel | 31 | -27.45
+Downtown SLC | High-End Skis | 26 | -33.16
+
+-- Weighted portfolio ROI
+SELECT ROUND(100*SUM(net_profit)/SUM(initial_cost),2) AS weighted_roi FROM investments;
+weighted_roi
+-6.3
+
+-- Data checks
+SELECT COUNT(*) AS rounding_discrepancies FROM investments WHERE ABS(net_profit-(revenue_ytd-maintenance_ytd-initial_cost))>0.02;
+rounding_discrepancies
+0
+
+-- Revenue and maintenance by location
+SELECT l.name, ROUND(SUM(i.revenue_ytd),2) AS revenue, ROUND(SUM(i.maintenance_ytd),2) AS maintenance FROM investments i JOIN locations l USING(location_id) GROUP BY l.name ORDER BY l.name;
+name | revenue | maintenance
+Downtown SLC | 4042972.76 | 502153.06
+Park City | 4395439.15 | 479100.85
+Sandy | 3267334.8 | 422155.02
+
+Integrity: OK; foreign key violations: 0; all 400 source rows matched.
